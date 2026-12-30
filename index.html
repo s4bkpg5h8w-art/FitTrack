@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="A tua aplicação de treino e alimentação.">
+  <title>FitTrack</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">O TEU ESPAÇO</div><h1>Fit<span>Track</span></h1></div>
+    <div class="avatar">A</div>
+  </header>
+  <main>
+    <section class="welcome">
+      <p class="muted" id="today"></p>
+      <h2>Vamos trabalhar<br>nesses objetivos.</h2>
+      <p class="muted">Consistência hoje. Resultados amanhã.</p>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span class="muted">Peso atual</span><strong id="weightValue">— kg</strong><small>Regista o teu peso</small></article>
+      <article class="stat"><span class="muted">Treinos esta semana</span><strong id="workoutValue">0</strong><small>Objetivo: 3 sessões</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h3>Atalhos</h3><span class="tag">HOJE</span></div>
+      <div class="shortcut-grid">
+        <button class="shortcut" data-go="treinos"><span class="shortcut-icon">↗</span><b>Registar treino</b><small>Exercícios e cargas</small></button>
+        <button class="shortcut" data-go="alimentacao"><span class="shortcut-icon">◉</span><b>Adicionar refeição</b><small>Comida e proteína</small></button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h3>O teu plano</h3><span class="muted">Semana</span></div>
+      <div class="plan-row"><span class="day">SEG</span><div><b>Peito, ombros e tríceps</b><small>Ginásio</small></div><span class="plan-dot"></span></div>
+      <div class="plan-row"><span class="day">TER</span><div><b>Corrida</b><small>Cardio leve</small></div><span class="plan-dot"></span></div>
+      <div class="plan-row"><span class="day">QUA</span><div><b>Costas e bíceps</b><small>Ginásio</small></div><span class="plan-dot"></span></div>
+      <div class="plan-row"><span class="day">QUI</span><div><b>Descanso / mobilidade</b><small>Recuperação</small></div><span class="plan-dot quiet"></span></div>
+      <div class="plan-row"><span class="day">SEX</span><div><b>Pernas</b><small>Ginásio</small></div><span class="plan-dot"></span></div>
+    </section>
+  </main>
+
+  <main id="treinos" class="page hidden">
+    <div class="page-title"><div class="eyebrow">REGISTO</div><h2>Treinos</h2><p class="muted">Guarda os exercícios e acompanha as cargas.</p></div>
+    <section class="panel">
+      <label for="exercise">Exercício</label><input id="exercise" placeholder="Ex.: Chest press">
+      <div class="two"><div><label for="sets">Séries</label><input id="sets" type="number" min="1" value="3"></div><div><label for="reps">Repetições</label><input id="reps" type="number" min="1" value="10"></div></div>
+      <label for="load">Carga (kg)</label><input id="load" type="number" min="0" step="0.5" placeholder="Ex.: 20">
+      <button class="primary" id="addExercise">Guardar exercício</button>
+    </section>
+    <section class="panel"><div class="section-head"><h3>Histórico</h3><span class="muted" id="exerciseCount">0 registos</span></div><div id="exerciseList" class="empty">Ainda não tens exercícios registados.</div></section>
+  </main>
+
+  <main id="alimentacao" class="page hidden">
+    <div class="page-title"><div class="eyebrow">NUTRIÇÃO</div><h2>Alimentação</h2><p class="muted">Regista o que comes ao longo do dia.</p></div>
+    <section class="stats">
+      <article class="stat"><span class="muted">Calorias</span><strong id="calorieTotal">0</strong><small>kcal registadas</small></article>
+      <article class="stat"><span class="muted">Proteína</span><strong id="proteinTotal">0 g</strong><small>proteína registada</small></article>
+    </section>
+    <section class="panel">
+      <label for="mealName">Alimento / refeição</label><input id="mealName" placeholder="Ex.: Frango com arroz">
+      <div class="two"><div><label for="calories">Calorias (kcal)</label><input id="calories" type="number" min="0" placeholder="450"></div><div><label for="protein">Proteína (g)</label><input id="protein" type="number" min="0" placeholder="30"></div></div>
+      <button class="primary" id="addMeal">Adicionar refeição</button>
+    </section>
+    <section class="panel"><div class="section-head"><h3>Registos de hoje</h3></div><div id="mealList" class="empty">Ainda não adicionaste refeições.</div></section>
+  </main>
+
+  <main id="progresso" class="page hidden">
+    <div class="page-title"><div class="eyebrow">EVOLUÇÃO</div><h2>Progresso</h2><p class="muted">Acompanha a tua evolução ao longo do tempo.</p></div>
+    <section class="panel">
+      <h3>Registar peso</h3><label for="weight">Peso corporal (kg)</label><input id="weight" type="number" min="1" step="0.1" placeholder="Ex.: 62">
+      <button class="primary" id="saveWeight">Guardar peso</button>
+    </section>
+    <section class="panel"><div class="section-head"><h3>Histórico de peso</h3></div><div id="weightList" class="empty">Ainda não existem registos.</div></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-page="inicio"><span>⌂</span>Início</button>
+    <button class="nav-item" data-page="treinos"><span>↗</span>Treinos</button>
+    <button class="nav-item" data-page="alimentacao"><span>◉</span>Comida</button>
+    <button class="nav-item" data-page="progresso"><span>▥</span>Progresso</button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
