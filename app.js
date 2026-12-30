@@ -4,20 +4,25 @@ const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 
 $("today").textContent=new Intl.DateTimeFormat("pt-PT",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
 
-function show(page){
-document.querySelectorAll("main").forEach(el=>el.classList.add("hidden"));
+function show(page) {
+  document.querySelectorAll("main").forEach(el => {
+    el.classList.add("hidden");
+  });
 
-if(page==="inicio"){
-document.querySelector("main:not(.page)")?.classList.remove("hidden");
-}else{
-$(page).classList.remove("hidden");
+  if (page === "inicio") {
+    document.querySelector("body > main").classList.remove("hidden");
+  } else {
+    const target = document.getElementById(page);
+
+    if (target) {
+      target.classList.remove("hidden");
+    }
+  }
+
+  document.querySelectorAll(".nav-item").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === page);
+  });
 }
-
-document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-}
-
-document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>show(b.dataset.page)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
 
 function renderExercises(){
 const a=read("ft-exercises");
