@@ -1,4 +1,4 @@
-<
+
 <!doctype html>
 <html lang="pt-PT">
 <head>
@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header class="topbar">
     <div>
       <div class="eyebrow">O TEU ESPAÇO</div>
@@ -19,7 +20,8 @@
     <div class="avatar">A</div>
   </header>
 
-  <main>
+  <!-- INÍCIO -->
+  <main id="inicio">
     <section class="welcome">
       <p class="muted" id="today"></p>
       <h2>Vamos trabalhar<br>nesses objetivos.</h2>
@@ -71,107 +73,205 @@
     </section>
   </main>
 
+  <!-- TREINOS -->
   <main id="treinos" class="page hidden">
     <div class="page-title">
-      <div class="eyebrow">REGISTO</div>
-      <h2>Treinos</h2>
-      <p class="muted">Guarda os exercícios e acompanha as cargas.</p>
+      <div class="eyebrow">TREINO</div>
+      <h2>Os meus treinos</h2>
+      <p class="muted">Descobre exercícios e constrói os teus planos.</p>
     </div>
+
     <section class="panel">
-      <label for="exercise">Exercício</label>
-      <input id="exercise" placeholder="Ex.: Chest press">
-      <div class="two">
-        <div><label for="sets">Séries</label><input id="sets" type="number" min="1" value="3"></div>
-        <div><label for="reps">Repetições</label><input id="reps" type="number" min="1" value="10"></div>
+      <div class="section-head">
+        <h3>Biblioteca de exercícios</h3>
+        <span class="tag">BIBLIOTECA</span>
       </div>
+
+      <label for="exerciseSearch">Pesquisar exercício</label>
+      <input id="exerciseSearch" type="search" placeholder="Ex.: Chest Press">
+
+      <label for="muscleFilter">Grupo muscular</label>
+      <select id="muscleFilter">
+        <option value="todos">Todos os grupos</option>
+        <option value="Peito">Peito</option>
+        <option value="Costas">Costas</option>
+        <option value="Ombros">Ombros</option>
+        <option value="Bíceps">Bíceps</option>
+        <option value="Tríceps">Tríceps</option>
+        <option value="Pernas">Pernas</option>
+        <option value="Abdominais">Abdominais</option>
+      </select>
+
+      <label for="equipmentFilter">Equipamento</label>
+      <select id="equipmentFilter">
+        <option value="todos">Todos os equipamentos</option>
+        <option value="Máquina">Máquinas</option>
+        <option value="Cabos">Cabos</option>
+        <option value="Halteres">Halteres</option>
+        <option value="Barra">Barras</option>
+        <option value="Peso corporal">Peso corporal</option>
+      </select>
+
+      <div id="exerciseLibrary" class="exercise-library">
+        <p class="muted">A carregar exercícios...</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h3>Registar exercício</h3>
+      </div>
+
+      <label for="exercise">Nome do exercício</label>
+      <input id="exercise" placeholder="Ex.: Chest Press">
+
+      <div class="two">
+        <div>
+          <label for="sets">Séries</label>
+          <input id="sets" type="number" min="1" value="3">
+        </div>
+        <div>
+          <label for="reps">Repetições</label>
+          <input id="reps" type="number" min="1" value="10">
+        </div>
+      </div>
+
       <label for="load">Carga (kg)</label>
       <input id="load" type="number" min="0" step="0.5" placeholder="Ex.: 20">
+
       <button class="primary" id="addExercise">Guardar exercício</button>
     </section>
+
     <section class="panel">
-      <div class="section-head"><h3>Histórico</h3><span class="muted" id="exerciseCount">0 registos</span></div>
+      <div class="section-head">
+        <h3>Histórico</h3>
+        <span class="muted" id="exerciseCount">0 registos</span>
+      </div>
       <div id="exerciseList" class="empty">Ainda não tens exercícios registados.</div>
     </section>
   </main>
 
+  <!-- ALIMENTAÇÃO -->
   <main id="alimentacao" class="page hidden">
     <div class="page-title">
       <div class="eyebrow">NUTRIÇÃO</div>
       <h2>Alimentação</h2>
       <p class="muted">Regista o que comes ao longo do dia.</p>
     </div>
+
     <section class="stats">
-      <article class="stat"><span class="muted">Calorias</span><strong id="calorieTotal">0</strong><small>kcal registadas</small></article>
-      <article class="stat"><span class="muted">Proteína</span><strong id="proteinTotal">0 g</strong><small>proteína registada</small></article>
+      <article class="stat">
+        <span class="muted">Calorias</span>
+        <strong id="calorieTotal">0</strong>
+        <small>kcal registadas</small>
+      </article>
+      <article class="stat">
+        <span class="muted">Proteína</span>
+        <strong id="proteinTotal">0 g</strong>
+        <small>proteína registada</small>
+      </article>
     </section>
+
     <section class="panel">
       <label for="mealName">Alimento / refeição</label>
       <input id="mealName" placeholder="Ex.: Frango com arroz">
+
       <div class="two">
-        <div><label for="calories">Calorias (kcal)</label><input id="calories" type="number" min="0" placeholder="450"></div>
-        <div><label for="protein">Proteína (g)</label><input id="protein" type="number" min="0" placeholder="30"></div>
+        <div>
+          <label for="calories">Calorias (kcal)</label>
+          <input id="calories" type="number" min="0" placeholder="450">
+        </div>
+        <div>
+          <label for="protein">Proteína (g)</label>
+          <input id="protein" type="number" min="0" placeholder="30">
+        </div>
       </div>
+
       <button class="primary" id="addMeal">Adicionar refeição</button>
     </section>
+
     <section class="panel">
       <div class="section-head"><h3>Registos de hoje</h3></div>
       <div id="mealList" class="empty">Ainda não adicionaste refeições.</div>
     </section>
   </main>
 
+  <!-- ATIVIDADE -->
   <main id="atividade" class="page hidden">
     <div class="page-title">
       <div class="eyebrow">MOVIMENTO</div>
       <h2>Atividade</h2>
       <p class="muted">Acompanha as tuas caminhadas e corridas.</p>
     </div>
+
     <section class="stats">
-      <article class="stat"><span class="muted">Passos</span><strong>—</strong><small>Registo futuro</small></article>
-      <article class="stat"><span class="muted">Distância</span><strong>— km</strong><small>Registo futuro</small></article>
+      <article class="stat">
+        <span class="muted">Passos</span>
+        <strong>—</strong>
+        <small>Registo futuro</small>
+      </article>
+      <article class="stat">
+        <span class="muted">Distância</span>
+        <strong>— km</strong>
+        <small>Registo futuro</small>
+      </article>
     </section>
+
     <section class="panel">
-      <div class="section-head"><h3>As tuas atividades</h3><span class="tag">ATIVIDADE</span></div>
+      <h3>As tuas atividades</h3>
       <p class="muted">Aqui vamos reunir os teus registos de corrida, caminhada e bicicleta.</p>
-      <p class="muted">A ligação ao Apple Saúde e ao Strava será preparada numa fase posterior.</p>
     </section>
   </main>
 
+  <!-- PROGRESSO -->
   <main id="progresso" class="page hidden">
     <div class="page-title">
       <div class="eyebrow">EVOLUÇÃO</div>
       <h2>Progresso</h2>
       <p class="muted">Acompanha a tua evolução ao longo do tempo.</p>
     </div>
+
     <section class="panel">
       <h3>Registar peso</h3>
       <label for="weight">Peso corporal (kg)</label>
       <input id="weight" type="number" min="1" step="0.1" placeholder="Ex.: 62">
       <button class="primary" id="saveWeight">Guardar peso</button>
     </section>
+
     <section class="panel">
       <div class="section-head"><h3>Histórico de peso</h3></div>
       <div id="weightList" class="empty">Ainda não existem registos.</div>
     </section>
   </main>
 
+  <!-- PERFIL -->
   <main id="perfil" class="page hidden">
     <div class="page-title">
       <div class="eyebrow">PESSOAL</div>
       <h2>Perfil</h2>
       <p class="muted">As tuas informações e objetivos.</p>
     </div>
+
     <section class="panel">
       <h3>Os teus dados</h3>
-      <div class="plan-row"><div><b>Objetivo</b><small>Ganhar massa muscular e força</small></div></div>
-      <div class="plan-row"><div><b>Local de treino</b><small>Ginásio</small></div></div>
-      <div class="plan-row"><div><b>Altura</b><small>170 cm</small></div></div>
+      <div class="plan-row">
+        <div><b>Objetivo</b><small>Ganhar massa muscular e força</small></div>
+      </div>
+      <div class="plan-row">
+        <div><b>Local de treino</b><small>Ginásio</small></div>
+      </div>
+      <div class="plan-row">
+        <div><b>Altura</b><small>170 cm</small></div>
+      </div>
     </section>
+
     <section class="panel">
       <h3>Preferências</h3>
       <p class="muted">Mais opções de personalização serão adicionadas aqui.</p>
     </section>
   </main>
 
+  <!-- NAVEGAÇÃO -->
   <nav class="bottom-nav">
     <button class="nav-item active" data-page="inicio"><span>⌂</span>Início</button>
     <button class="nav-item" data-page="treinos"><span>↗</span>Treinos</button>
